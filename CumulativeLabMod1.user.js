@@ -4,7 +4,7 @@
 // @include     *lab/CumulativeLabValues.jsp*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version 	26.11.26.0
+// @version 	26.11.26.1
 // ==/UserScript==
 //========Get Path============
 
