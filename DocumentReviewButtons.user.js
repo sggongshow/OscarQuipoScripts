@@ -7,12 +7,13 @@
 // @include     *lab/CA/ALL/labDisplay.jsp?*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version	25.02.17.0
+// @version	    26.12.07.1
 // ==/UserScript==
 //window.moveTo(300, 100)
 
 
 //Changelog
+//26.12.07.1 - changed inputTextbox to 3-row 300px textarea and adjusted button top offset
 //25.02.17.0 - changed position of label back to fixed right side
 //24.01.07.2 - fixed changed in acknowledge shortcut issues after update
 //23.05.04.2 - fixed echart button again on showDocument
@@ -124,13 +125,18 @@ document.addEventListener('keydown', function(theEvent) {
 
 
 
-//New input box that follows the page
-var inputTextbox = document.createElement('input');
-inputTextbox.type = 'text';
-inputTextbox.id = 'newTextBoxInput'
-inputTextbox.name = 'newTextBoxInput'
+//New multi-line textarea that follows the page
+var inputTextbox = document.createElement('textarea');
+inputTextbox.id = 'newTextBoxInput';
+inputTextbox.name = 'newTextBoxInput';
+inputTextbox.rows = 3;
 
-//--- Input box that follows page but for labs page
+
+//change documentDescription to bigger
+upgradeDescriptionFields()
+
+
+//--- Textarea that follows page but for labs page
 if (window.location.pathname.includes("labDisplay.jsp")){
   //get original text field value
   var OGLabelObj = $('span[id*=labelspan][class=Field2]')
@@ -146,15 +152,15 @@ if (window.location.pathname.includes("labDisplay.jsp")){
   inputTextbox.value = OGLabelText
 
 
-	inputTextbox.setAttribute('style', 'width:120px;font-size:12px;padding:0px;position:fixed;top:20px;right:10px; border-color:red;');
+	inputTextbox.setAttribute('style', 'width:300px;font-size:12px;line-height:1.2;padding:2px;position:fixed;top:15px;right:10px;border-color:red;z-index:2;resize:vertical;');
 	document.body.appendChild(inputTextbox);
   inputTextbox.focus()
 }else{
-  var OGLabelObj = $('input[id*=docDesc][name*=documentDes]')[0]
-  var OGLabelText = OGLabelObj.value
+  var OGLabelObj = $('[id*=docDesc][name*=documentDes]')[0]
+  var OGLabelText = OGLabelObj ? OGLabelObj.value : ""
 
   inputTextbox.value = OGLabelText
-  inputTextbox.setAttribute('style', 'height:25px ;width:160px;font-size:14px;padding:0px;position:fixed;top:120px;right:10px; border-color:red;');
+  inputTextbox.setAttribute('style', 'width:300px;font-size:14px;line-height:1.2;padding:2px;position:fixed;top:120px;right:10px;border-color:red;z-index:2;resize:vertical;');
 	document.body.appendChild(inputTextbox);
   inputTextbox.focus()
 
@@ -170,7 +176,7 @@ input.value = 'Acknow';
 input.onclick = showAlert
 
 if (window.location.pathname.includes("labDisplay.jsp")){
-input.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:40px;right:10px; background-color:#66ff66;');
+input.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:75px;right:10px; background-color:#66ff66;');
 }else{
 input.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:30px;right:10px; background-color:#66ff66;');
 }
@@ -202,11 +208,11 @@ function showAlert() //acknowledge
     }
 
   }else{//Edoc page
-    var OGLabelObj = $('input[id*=docDesc][name*=documentDes]')[0]
+    var OGLabelObj = $('[id*=docDesc][name*=documentDes]')[0]
     //console.log('transfer text')
     //console.log(OGLabelObj.value)
     //console.log(inputTextbox.value)
-    if (OGLabelObj.value.length < inputTextbox.value.length){
+    if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
 			OGLabelObj.value =	inputTextbox.value
     }
 
@@ -249,7 +255,7 @@ input1.type = 'button';
 input1.value = 'Tickler';
 input1.onclick = showAlert1;
 if (window.location.pathname.includes("labDisplay.jsp")){
-input1.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:40px;right:90px; background-color:#FF6600;');
+input1.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:75px;right:90px; background-color:#FF6600;');
 }else{
 input1.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:60px;right:10px; background-color:#FF6600;');
 }
@@ -271,7 +277,7 @@ input2.type = 'button';
 input2.value = 'Echart';
 input2.onclick = OpenEchartFunc;
 if (window.location.pathname.includes("labDisplay.jsp")){
-input2.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:40px;right:170px;');
+input2.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:75px;right:170px;');
 }else{
 input2.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;top:90px;right:10px;');
 }
@@ -300,6 +306,35 @@ function OpenEchartFunc()
   echartButton.click()
 
 }
+
+function upgradeDescriptionFields() {
+  const inputs = document.querySelectorAll('input[id^="docDesc_"], input[name="documentDescription"]');
+
+  inputs.forEach((input) => {
+    if (input.dataset.upgradedTotextarea) return;
+
+    const textarea = document.createElement('textarea');
+    textarea.id = input.id;
+    textarea.name = input.name;
+    textarea.className = input.className;
+    textarea.value = input.value;
+    textarea.rows = 3;
+    textarea.style.width = '100%';
+    textarea.style.minWidth = '350px';
+    textarea.style.resize = 'vertical';
+    textarea.style.boxSizing = 'border-box';
+
+    ['onchange', 'oninput', 'onblur', 'onfocus', 'onkeypress', 'onkeydown'].forEach((evt) => {
+      if (input.getAttribute(evt)) {
+        textarea.setAttribute(evt, input.getAttribute(evt));
+      }
+    });
+
+    textarea.dataset.upgradedTotextarea = 'true';
+    input.replaceWith(textarea);
+  });
+}
+
 
 var NameSearchWin
 var NameSearchWinDoc
@@ -339,7 +374,3 @@ if (window.location.pathname.includes("labDisplay.jsp")){
 
 
 })
-
-
-
-
