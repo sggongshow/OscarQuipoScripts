@@ -7,7 +7,7 @@
 // @include     *lab/CA/ALL/labDisplay.jsp?*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version	    26.12.09.0
+// @version	    26.12.09.1
 // ==/UserScript==
 //window.moveTo(300, 100)
 
@@ -217,8 +217,9 @@ function showAlert() //acknowledge
     
     /*if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
 			OGLabelObj.value =	inputTextbox.value
-    */}
-    
+    }
+    */
+	  
     OGLabelObj.value =	inputTextbox.value
 
     var saveButton = $('input[type="submit"][name="save"][id*="save"]')
