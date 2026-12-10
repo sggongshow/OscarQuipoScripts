@@ -7,12 +7,13 @@
 // @include     *lab/CA/ALL/labDisplay.jsp?*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version	    26.12.07.1
+// @version	    26.12.09.0
 // ==/UserScript==
 //window.moveTo(300, 100)
 
 
 //Changelog
+//26.12.09.0 - do not check for description length difference
 //26.12.07.1 - changed inputTextbox to 3-row 300px textarea and adjusted button top offset
 //25.02.17.0 - changed position of label back to fixed right side
 //24.01.07.2 - fixed changed in acknowledge shortcut issues after update
@@ -212,9 +213,13 @@ function showAlert() //acknowledge
     //console.log('transfer text')
     //console.log(OGLabelObj.value)
     //console.log(inputTextbox.value)
-    if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
+    
+    
+    /*if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
 			OGLabelObj.value =	inputTextbox.value
-    }
+    */}
+    
+    OGLabelObj.value =	inputTextbox.value
 
     var saveButton = $('input[type="submit"][name="save"][id*="save"]')
     saveButton.click()
