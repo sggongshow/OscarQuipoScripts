@@ -7,12 +7,13 @@
 // @include     *lab/CA/ALL/labDisplay.jsp?*
 // @require     https://code.jquery.com/jquery-3.6.0.js
 // @grant       GM_addStyle
-// @version	    26.12.09.1
+// @version	    26.12.15.0
 // ==/UserScript==
 //window.moveTo(300, 100)
 
 
 //Changelog
+//26.12.15.0 - fixed prev text not showing up on floating box 
 //26.12.09.0 - do not check for description length difference
 //26.12.07.1 - changed inputTextbox to 3-row 300px textarea and adjusted button top offset
 //25.02.17.0 - changed position of label back to fixed right side
@@ -134,8 +135,7 @@ inputTextbox.rows = 3;
 
 
 //change documentDescription to bigger
-upgradeDescriptionFields()
-
+//upgradeDescriptionFields()
 
 //--- Textarea that follows page but for labs page
 if (window.location.pathname.includes("labDisplay.jsp")){
@@ -157,7 +157,9 @@ if (window.location.pathname.includes("labDisplay.jsp")){
 	document.body.appendChild(inputTextbox);
   inputTextbox.focus()
 }else{
-  var OGLabelObj = $('[id*=docDesc][name*=documentDes]')[0]
+  var OGLabelObj = document.querySelectorAll('[name*="documentDesc"]')[0]
+  console.log("test")
+  console.log(OGLabelObj)
   var OGLabelText = OGLabelObj ? OGLabelObj.value : ""
 
   inputTextbox.value = OGLabelText
@@ -183,6 +185,7 @@ input.setAttribute('style', 'width:80px;font-size:16px;z-index:1;position:fixed;
 }
 
 document.body.appendChild(input);
+
 function showAlert() //acknowledge
 {
   //Covering the dumb various codings of the acknowledge button
@@ -209,17 +212,18 @@ function showAlert() //acknowledge
     }
 
   }else{//Edoc page
+    //console.log("test")
     var OGLabelObj = $('[id*=docDesc][name*=documentDes]')[0]
     //console.log('transfer text')
-    //console.log(OGLabelObj.value)
+    console.log(OGLabelObj.value)
     //console.log(inputTextbox.value)
-    
-    
+
+
     /*if (OGLabelObj && OGLabelObj.value.length < inputTextbox.value.length){
 			OGLabelObj.value =	inputTextbox.value
     }
     */
-	  
+
     OGLabelObj.value =	inputTextbox.value
 
     var saveButton = $('input[type="submit"][name="save"][id*="save"]')
@@ -242,9 +246,9 @@ function showAlert() //acknowledge
   }
 
   //console.log(button)
-  console.log(button)
+  //console.log(button)
   var parentId = $(button).closest('form').attr('id');
-  console.log(parentId)
+  //console.log(parentId)
   if (parentId != null){
     if (parentId.includes('acknowledge')){
       button.click()
@@ -308,7 +312,7 @@ function OpenEchartFunc()
     //stupid ass issue on showDocument.jsp where Echart is broken. Workaround
     echartButton = document.querySelectorAll('[id*=msgEncounterBt]')[0]
   }
-  console.log(echartButton)
+  //console.log(echartButton)
   echartButton.click()
 
 }
@@ -345,12 +349,14 @@ function upgradeDescriptionFields() {
 var NameSearchWin
 var NameSearchWinDoc
 
-var docNameDiv = $('div.FieldData:contains("Requesting Client")')
-var fullName = docNameDiv.text().split(':')[1]
-var lastName = fullName.split(' ')[1]
-var firsNname = fullName.split(' ')[0]
+
 
 if (window.location.pathname.includes("labDisplay.jsp")){
+  var docNameDiv = $('div.FieldData:contains("Requesting Client")')
+  //console.log(docNameDiv)
+  var fullName = docNameDiv.text().split(':')[1]
+  var lastName = fullName.split(' ')[1]
+  var firsNname = fullName.split(' ')[0]
   var input3 = document.createElement('input');
   input3.type = 'button';
   input3.value = '?Specialty';
